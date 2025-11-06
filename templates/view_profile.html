@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <div style="display:flex;gap:16px;align-items:center">
+    <div>
+      <h2>{{ user.username }}</h2>
+      <p><strong>Email: </strong> {{ user.email }}</p>
+      <p><strong>Phone: </strong> {{ user.phone }}</p>
+      <p><strong>Bio: </strong> {{ user.bio }}</p>
+      <p><strong>Joined: </strong> <em>{{ user.joined_date }}</em></p>
+    </div>
+  </div>
+
+  <hr>
+
+  {% if self_view %}
+    <a href="{{ url_for('edit_profile') }}" class="btn">Edit Profile</a>
+    <a href="{{ url_for('change_password') }}" class="btn">Change Password</a>
+    <a href="{{ url_for('delete_account') }}" class="btn btn-danger">Delete Account</a>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+/* ===== Delete Account Page Styling ===== */
+.delete-account-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 70vh;
+}
+
+.delete-box {
+  background: #fff;
+  padding: 40px 50px;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  max-width: 500px;
+  text-align: center;
+}
+
+.delete-box p {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.delete-box strong {
+  color: #d9534f;
+}
+
+.delete-box input {
+  width: 80%;
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-right: 10px;
+}
+
+.delete-box input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0,123,255,0.3);
+}
+
+.delete-box button {
+  background-color: #d9534f;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.delete-box button:hover {
+  background-color: #c9302c;
+}
+</style>
+
+<div class="delete-account-container">
+  <div class="delete-box">
+    <form method="POST">
+      <p>Type <strong>DELETE</strong> to permanently remove your account.</p>
+      <input name="confirm" placeholder="Type DELETE here" required>
+      <button type="submit" class="btn btn-danger">Delete account</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
